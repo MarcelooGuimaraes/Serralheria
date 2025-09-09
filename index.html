@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Renova DF — Serralheria | Apostila + Quiz com Áudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand-blue:#0b5394; --brand-green:#22b14c;
+    --bg:linear-gradient(180deg,#e3f2fd,#fdfdfd);
+    --card:#ffffff; --ink:#111827; --muted:#6b7280;
+    --ok:#16a34a; --bad:#dc2626; --warn:#d97706;
+    --shadow:0 6px 18px rgba(0,0,0,.18); --radius:12px; --transition:.25s ease; --fontScale:1;
+  }
+  body.dark{ --bg:linear-gradient(180deg,#0f172a,#1e293b); --card:#1e293b; --ink:#f3f4f6; --muted:#9ca3af; --shadow:0 6px 20px rgba(0,0,0,.5); }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:calc(16px*var(--fontScale));transition:background var(--transition),color var(--transition)}
+  header.renova-header{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,var(--brand-blue),var(--brand-green));color:#fff;border-bottom:3px solid var(--brand-green);box-shadow:var(--shadow)}
+  .renova-header .bar{max-width:1100px;margin:0 auto;padding:12px 20px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}
+  .rh-title{display:flex;align-items:center;gap:14px;min-width:0}
+  .rh-logo{height:50px;width:auto;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.25);background:#fff;object-fit:cover}
+  .rh-text h1{margin:0;font-size:clamp(18px,3.5vw,28px);line-height:1.1;font-weight:800;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+  .rh-sub{display:block;margin-top:2px;font-weight:600;opacity:.95;font-size:.92rem;color:#e7fff0}
+  .rh-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px}
+  .btn,select.lang{appearance:none;border:none;outline:none;cursor:pointer;font-weight:700;border-radius:12px;padding:10px 14px;background:#f9fafb;color:#111;transition:transform var(--transition),background var(--transition),box-shadow var(--transition)}
+  .btn:hover,select.lang:hover{transform:translateY(-1px);background:#e0f2fe;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  body.dark .btn,body.dark select.lang{background:#374151;color:#fff}
+  body.dark .btn:hover,body.dark select.lang:hover{background:#4b5563}
+  .btn.primary{background:linear-gradient(135deg,var(--brand-blue),var(--brand-green));color:#fff}
+  .wrap{max-width:1000px;margin:0 auto;padding:22px 18px}
+  .card{background:var(--card);border:1px solid #e5e7eb;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:22px;transition:transform var(--transition),background var(--transition)}
+  body.dark .card{border-color:#475569}
+  .card:hover{transform:translateY(-2px)}
+  .section-title{font-size:clamp(16px,2.4vw,22px);margin-bottom:12px;color:var(--brand-blue);font-weight:700}
+  .question{font-weight:700;margin-bottom:12px;font-size:1.05em}
+  .options{display:grid;gap:12px}
+  .option{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e5e7eb;border-radius:10px;cursor:pointer;background:#f9fafb;transition:background var(--transition),transform var(--transition)}
+  body.dark .option{background:#334155;border-color:#475569}
+  .option:hover{background:#e0f2fe;transform:translateX(3px)}
+  body.dark .option:hover{background:#475569}
+  .option input{width:18px;height:18px;accent-color:var(--brand-blue)}
+  .option.correct{border-color:var(--ok);background:#ecfdf5}
+  body.dark .option.correct{background:#14532d22}
+  .option.incorrect{border-color:var(--bad);background:#fef2f2}
+  body.dark .option.incorrect{background:#7f1d1d22}
+  .speak,.hint-btn,.rec-btn{margin-left:auto;background:none;border:none;cursor:pointer;font-size:20px;color:var(--brand-blue);transition:transform var(--transition)}
+  .speak:hover,.hint-btn:hover,.rec-btn:hover{transform:scale(1.15)}
+  .hint-text{display:none;margin-top:10px;padding:12px;background:#f0f9ff;border-left:4px solid var(--brand-blue);border-radius:8px;font-size:.95em;color:var(--muted)}
+  body.dark .hint-text{background:#334155;color:#d1d5db}
+  .hint-text.show{display:block}
+  .small{font-size:.92em;color:var(--muted)}
+  .gate-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef2ff;color:#1e3a8a;border:1px solid #c7d2fe;font-size:.8rem}
+  .gate-box{max-height:52vh;overflow:auto;border:1px dashed #cbd5e1;border-radius:12px;padding:14px;background:#f9fafb}
+  body.dark .gate-box{background:#334155;border-color:#475569}
+  .gate-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .timer{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#f1f5f9;border:1px solid #e2e8f0;font-weight:700}
+  body.dark .timer{background:#334155;border-color:#475569;color:#f3f4f6}
+  #printHeader{display:none}
+  #printHeader .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #printHeader .row{padding:6px 10px;border:1px solid #e5e7eb;border-radius:8px;background:#f8fafc}
+  @media print{header,.controls,.scroll-top,#gateCard .gate-actions,#gateCard .pill,#actionsCard{display:none!important}#printHeader{display:block!important;margin-bottom:16px}.card{box-shadow:none;border-color:#e5e7eb}body{background:#fff}}
+  @media (max-width:720px){.renova-header .bar{grid-template-columns:1fr;gap:10px}.rh-controls{justify-content:flex-start}}
+  .scroll-top{position:fixed;bottom:22px;right:22px;display:none;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--brand-blue),var(--brand-green));color:#fff;border:1px solid rgba(255,255,255,.6);box-shadow:0 14px 28px rgba(0,0,0,.18),inset 0 0 0 2px rgba(255,255,255,.08);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,opacity .2s ease}
+  .scroll-top:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 34px rgba(0,0,0,.25)}
+  .scroll-top:active{transform:translateY(-1px) scale(.99)}
+  .scroll-top::after{content:attr(data-tip);position:absolute;bottom:66px;right:0;background:#111827;color:#fff;font-size:.75rem;padding:6px 8px;border-radius:8px;box-shadow:var(--shadow);opacity:0;transform:translateY(6px);pointer-events:none;transition:.2s ease;white-space:nowrap}
+  .scroll-top:hover::after{opacity:1;transform:translateY(0)}
+  .scroll-top svg{width:22px;height:22px}
+  .success-banner{border-left:4px solid var(--ok);background:#ecfdf5}
+  body.dark .success-banner{background:#14532d22}
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
+  .modal{width:min(560px,92vw);background:linear-gradient(135deg,#ffffff,#f6fff9);border-radius:16px;box-shadow:var(--shadow);border:2px solid var(--brand-green);overflow:hidden}
+  body.dark .modal{background:linear-gradient(135deg,#0f172a,#0b1b12);border-color:#34d399}
+  .modal-head{padding:18px 20px;color:#fff;background:linear-gradient(135deg,var(--brand-blue),var(--brand-green));display:flex;align-items:center;gap:12px;font-weight:800}
+  .modal-body{padding:18px 20px;line-height:1.6}
+  .modal-actions{padding:16px 20px;display:flex;gap:10px;justify-content:flex-end;background:rgba(0,0,0,.02)}
+  .btn-outline,.btn-solid{appearance:none;border:none;cursor:pointer;padding:10px 14px;border-radius:12px;font-weight:700}
+  .btn-outline{background:#fff;border:2px solid var(--brand-green);color:#065f46}
+  .btn-solid{background:linear-gradient(135deg,var(--brand-blue),var(--brand-green));color:#fff}
+  body.dark .btn-outline{background:#111827;color:#d1fae5;border-color:#10b981}
+  .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .confetti i{position:absolute;top:-10px;font-style:normal;animation:drop 2.6s linear forwards}
+  @keyframes drop{to{transform:translateY(110vh) rotate(360deg);opacity:.9}}
+  .renova-footer{max-width:1100px;margin:24px auto 40px;padding:14px 20px;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);box-shadow:var(--shadow);font-size:.95rem;text-align:center}
+  body.dark .renova-footer{background:rgba(17,24,39,.6);border-color:rgba(255,255,255,.1)}
+  textarea.input, input.input{width:100%;padding:12px;border-radius:10px;border:1px solid #e5e7eb;background:#f9fafb;color:var(--ink)}
+  body.dark textarea.input,body.dark input.input{background:#334155;border-color:#475569;color:#f3f4f6}
+  .rec-btn.rec-on{color:#ef4444;transform:scale(1.08)}
+</style>
+</head>
+<body>
+
+<header class="renova-header" role="banner">
+  <div class="bar">
+    <div class="rh-title">
+      <img class="rh-logo" src="https://opiniaobrasilia.com.br/wp-content/uploads/2020/12/RenovaDF.jpeg" alt="Logo Renova DF">
+      <div class="rh-text">
+        <h1 id="mainTitle">Noções de Serralheria — Apostila + Quiz</h1>
+        <small class="rh-sub" id="subtitle">(Leia a apostila para liberar o quiz)</small>
+      </div>
+    </div>
+    <div class="rh-controls">
+      <select class="lang" id="lang" aria-label="Idioma">
+        <option value="pt" selected>🇧🇷 Português</option>
+        <option value="en">🇺🇸 English</option>
+        <option value="es">🇪🇸 Español</option>
+      </select>
+      <button class="btn" id="playApostila" type="button">🔊 Ler só a apostila</button>
+      <button class="btn primary" id="playAll" type="button" disabled>🔊 Ler tudo</button>
+      <button class="btn" id="stopVoice" type="button">⏹️ Parar</button>
+      <button class="btn" id="fontPlus" type="button">A+</button>
+      <button class="btn" id="fontMinus" type="button">A-</button>
+      <button class="btn" id="toggleDark" type="button" title="Modo escuro">🌙 Dark</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <!-- Cabeçalho impresso -->
+  <section id="printHeader" class="card">
+    <h2 id="printTitle">Renova DF — Gabarito</h2>
+    <div class="grid">
+      <div class="row"><strong id="phAlunoLbl">Aluno(a):</strong> <span id="phAluno">—</span></div>
+      <div class="row"><strong id="phProfLbl">Professor(a):</strong> <span id="phProf">—</span></div>
+      <div class="row"><strong id="phPeriodoLbl">Período:</strong> <span id="phPeriodo">—</span></div>
+      <div class="row"><strong id="phDataLbl">Data:</strong> <span id="phData">—</span></div>
+      <div class="row"><strong id="phTempoLbl">Tempo:</strong> <span id="phTempo">—</span></div>
+      <div class="row"><strong id="phNotaLbl">Pontuação:</strong> <span id="phNota">—</span></div>
+    </div>
+  </section>
+
+  <!-- Gate / Apostila -->
+  <section class="card" id="gateCard">
+    <div class="gate-head">
+      <h2 class="section-title" id="gateTitle">Apostila resumida (leitura obrigatória)</h2>
+      <span class="pill" id="gateStatus">Leitura pendente</span>
+    </div>
+    <div class="gate-box" id="gateBox" aria-label="conteúdo da apostila (rolagem obrigatória)"></div>
+    <div class="gate-actions" style="margin-top:12px">
+      <label style="display:flex; align-items:center; gap:8px;">
+        <input type="checkbox" id="readConfirm" disabled />
+        <span id="readConfirmLabel"><strong>Li a apostila e estou pronto(a) para iniciar o quiz.</strong></span>
+      </label>
+      <button class="btn primary" id="startQuiz" type="button" disabled>Começar o quiz</button>
+      <button class="btn" id="printApostila" type="button">🖨️ Imprimir/Salvar PDF</button>
+      <span class="small" id="scrollHint">Role até o fim para habilitar a confirmação.</span>
+    </div>
+  </section>
+
+  <!-- Pontuação + Timer -->
+  <section class="card" id="scoreCard" style="display:none">
+    <div style="display:flex; align-items:center; gap:12px; justify-content:space-between">
+      <div>
+        <h2 class="section-title" id="scoreTitle">Pontuação</h2>
+        <p class="score"><span id="scoreText">—</span>/<span id="scoreTotal">0</span></p>
+      </div>
+      <div class="timer" aria-live="polite" id="timerWrap">
+        ⏱️ <span id="timerLabel">Tempo</span>:
+        <span id="timer">00:00</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner envio -->
+  <section class="card success-banner" id="seenBanner" style="display:none">
+    <h3 id="seenTitle" style="margin-bottom:6px">Registro confirmado</h3>
+    <p id="seenBody" class="small">Sua nota foi X/Y e o visto foi registrado em DD/MM/AAAA HH:mm.</p>
+  </section>
+
+  <!-- Identificação -->
+  <section class="card" id="identCard" style="display:none">
+    <h2 class="section-title" id="identTitle">Identificação</h2>
+    <div style="display:grid; gap:12px; grid-template-columns:1fr 1fr">
+      <div>
+        <label for="prof" style="font-weight:600" id="labelProf">Nome do Professor</label>
+        <input id="prof" class="btn" style="width:100%; text-align:left" placeholder="Ex.: Maria Souza" autocomplete="name" />
+      </div>
+      <div>
+        <label for="aluno" style="font-weight:600" id="labelAluno">Nome completo</label>
+        <input id="aluno" class="btn" style="width:100%; text-align:left" placeholder="Ex.: Ana Beatriz Silva" autocomplete="name" />
+      </div>
+      <div>
+        <label for="periodo" style="font-weight:600" id="labelPeriodo">Período da turma</label>
+        <select id="periodo" class="btn" style="width:100%; text-align:left">
+          <option value="" id="optSelecione">Selecione…</option>
+          <option id="optManha">Manhã</option>
+          <option id="optTarde">Tarde</option>
+          <option id="optNoite">Noite</option>
+          <option id="optIntegral">Integral</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instruções -->
+  <section class="card" id="instCard" style="display:none">
+    <h2 class="section-title" id="instTitle">Instruções</h2>
+    <div id="instText"></div>
+  </section>
+
+  <!-- Quiz -->
+  <div id="sections" style="display:none"></div>
+
+  <!-- Ações -->
+  <section class="card" id="actionsCard" style="display:none">
+    <div style="display:flex; flex-wrap:wrap; gap:10px">
+      <button class="btn good" id="finalizeQuiz" type="button">✅ Finalizar</button>
+      <button class="btn" id="showKey" type="button">📘 Gabarito</button>
+      <button class="btn good" id="markSeen" type="button" disabled>✔️ Receber visto & enviar</button>
+      <button class="btn" id="sharePng" type="button" disabled>📸 Compartilhar/Salvar PNG</button>
+    </div>
+    <p class="small" style="margin-top:8px" id="afterTip"></p>
+  </section>
+</main>
+
+<footer class="renova-footer">Criado por <strong>Marcelo Emanoel</strong>.</footer>
+
+<button class="scroll-top" id="scrollTop" type="button" aria-label="Voltar ao topo" data-tip="Voltar ao topo" title="Voltar ao topo">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+</button>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalVisto" role="dialog" aria-modal="true" aria-labelledby="modalVistoTitle" aria-hidden="true">
+  <div class="modal">
+    <div class="modal-head">
+      <span style="font-size:1.4rem">🎉</span>
+      <div id="modalVistoTitle">Parabéns! Você conquistou o visto ✅</div>
+    </div>
+    <div class="modal-body">
+      <p><strong>Excelente!</strong> Vamos registrar seu resultado.</p>
+      <p class="small" id="vistoStatus" style="margin-top:6px; opacity:.9">Enviando…</p>
+      <div class="confetti" id="confettiBox" aria-hidden="true"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" id="btnVistoFechar" type="button">Fechar</button>
+      <button class="btn-solid" id="btnVistoOk" type="button">Ok, entendi</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====== Planilha (opcional) ====== */
+const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwNbRfo_oobl__FIQ78mWK67Ln7v7gQYMbhN-xTgau9sNX_WEOm3_Lq83FcMDvxiiuLdg/exec';
+</script>
+
+<script>
+/* =========================
+   I18N
+   ========================= */
+const I18N = {
+  pt: {
+    htmlLang:'pt-BR',
+    docTitle:'Renova DF — Serralheria | Apostila + Quiz com Áudio',
+    headerTitle:'Noções de Serralheria — Apostila + Quiz',
+    headerSubtitle:'(Leia a apostila para liberar o quiz)',
+    gateTitle:'Apostila resumida (leitura obrigatória)',
+    gateStatusPending:'Leitura pendente',
+    gateStatusDone:'Leitura confirmada',
+    readConfirmLabel:'Li a apostila e estou pronto(a) para iniciar o quiz.',
+    startQuiz:'Começar o quiz', printApostila:'🖨️ Imprimir/Salvar PDF',
+    scrollHint:'Role até o fim para habilitar a confirmação.',
+    playApostila:'🔊 Ler só a apostila', playAll:'🔊 Ler tudo', stop:'⏹️ Parar', dark:'🌙 Dark',
+    instructions:'Instruções',
+    instText: `
+      <ol style="padding-left:18px; margin-top:6px">
+        <li>Leia a apostila e marque “Li a apostila”.</li>
+        <li>Clique em <strong>Começar o quiz</strong> para iniciar.</li>
+        <li>Questões abertas aceitam <strong>áudio 🎙️</strong>; 1 palavra-chave já valida.</li>
+        <li>Envio é <strong>único</strong> por dispositivo.</li>
+      </ol>
+    `,
+    keyBtn:'📘 Gabarito',
+    scoreLabel:'Pontuação', timerLabel:'Tempo',
+    finalizeBtn:'✅ Finalizar', markSeenBtn:'✔️ Receber visto & enviar',
+    markSeenDone:'✔️ Visto registrado',
+    sharePngBtn:'📸 Compartilhar/Salvar PNG',
+    sharePngTip:'Gere o card PNG com nome, tempo e nota.',
+    seenTitle:'Registro confirmado',
+    seenBody:(nota,datahora)=>`Sua nota foi <strong>${nota}</strong> e o visto foi registrado em <strong>${datahora}</strong>.`,
+    alerts:{
+      fillNamePeriod:'Preencha professor, nome e período antes de enviar.',
+      sendSuccess:'Visto registrado e resultado enviado para a planilha!',
+      sendFail:'Não foi possível enviar agora.',
+      answerAll:'Responda todas as questões antes de finalizar.',
+      keyAfterFinish:'O gabarito só pode ser exibido após finalizar.',
+      speechUnavailable:'Reconhecimento de voz não suportado neste navegador.'
+    },
+    printTitle:'Renova DF — Gabarito',
+    phAlunoLbl:'Aluno(a):', phProfLbl:'Professor(a):',
+    phPeriodoLbl:'Período:', phDataLbl:'Data:', phTempoLbl:'Tempo:', phNotaLbl:'Pontuação:',
+    labelProf:'Nome do Professor', labelAluno:'Nome completo', labelPeriodo:'Período da turma',
+    optSelecione:'Selecione…', optManha:'Manhã', optTarde:'Tarde', optNoite:'Noite', optIntegral:'Integral',
+    sayIcon:'🔈', hintIcon:'💡', recIcon:'🎙️', voice:'pt-BR',
+    afterTip:'Após finalizar, confira a nota e clique em “Receber visto & enviar”.',
+
+    apostilaHTML: `
+      <p><strong>Serralheria</strong> trabalha com metais (aço carbono, inox e alumínio) para fabricar portas, janelas, grades, portões, corrimãos e estruturas.</p>
+      <h3>🧱 Materiais</h3>
+      <ul>
+        <li>Perfis laminados: <strong>I, U, L, T</strong>.</li>
+        <li>Tubos: <strong>redondos, quadrados e retangulares</strong>.</li>
+        <li>Barras maciças: <strong>chata, redonda e quadrada</strong>.</li>
+      </ul>
+      <h3>🔧 Ferramentas</h3>
+      <ul>
+        <li><strong>Trena, esquadro, nível</strong> — medição e marcação.</li>
+        <li><strong>Esmerilhadeira</strong> — cortes e acabamento (discos corretos).</li>
+        <li><strong>Morsa</strong> — fixar a peça.</li>
+        <li><strong>Máquina de solda</strong> (inversora/transformador) + eletrodos (ex.: E6013).</li>
+      </ul>
+      <h3>⚡ Soldagem (SMAW)</h3>
+      <p>O <strong>arco elétrico</strong> funde a ponta do <strong>eletrodo</strong> e o metal base, formando o cordão. O <strong>E6013</strong> é de uso geral e solda em várias posições.</p>
+      <h3>🦺 Segurança</h3>
+      <ul>
+        <li>Use <strong>máscara de solda</strong>, <strong>luvas</strong>, <strong>avental</strong>, <strong>botas</strong> e óculos quando necessário.</li>
+      </ul>
+    `,
+
+    data: [
+      { type:'text', t:'1) Cite o nome de três tipos de aço laminados.', hint:'Ex.: perfis I, U, L, T (cantoneira, viga I, canal U…).', keys:['perfil i','perfil u','cantoneira','perfil l','perfil t'] },
+      { type:'text', t:'2) Cite exemplos de barras maciças.', hint:'Ex.: barra chata, redonda, quadrada.', keys:['barra chata','barra redonda','barra quadrada','maciça'] },
+      { type:'text', t:'3) Quais são os tipos de tubos produzidos por perfilação?', hint:'Lembre: redondos, quadrados e retangulares.', keys:['tubo redondo','tubo quadrado','tubo retangular','perfilado'] },
+      { type:'text', t:'4) Quais são as características dos eletrodos E6013?', hint:'Uso geral; fácil abertura/reacendimento; várias posições.', keys:['uso geral','abertura de arco','posições','reacendimento','revestimento rutílico'] },
+
+      { type:'mc', t:'5) Ferramenta utilizada para fazer medidas na serralheria.', a:['Eletrodo','Máquina de solda','Trena','Alicate','Morsa'], c:2, hint:'Ferramenta de medição.' },
+      { type:'mc', t:'6) Ferramenta utilizada para fazer a soldagem por arco elétrico.', a:['Eletrodo','Máquina de solda','Trena','Alicate','Morsa'], c:1, hint:'Gera o arco elétrico.' },
+      { type:'mc', t:'7) Ferramenta de bancada para fixação firme da peça durante o trabalho.', a:['Eletrodo','Máquina de solda','Trena','Alicate','Morsa'], c:4, hint:'Fixa à bancada.' },
+
+      { type:'text', t:'8) Qual a diferença entre as máquinas de Solda Inversora e Transformador?', hint:'Inversora: leve, eficiente, melhor controle; Transformador: pesada, simples, menor eficiência.', keys:['inversora','transformador','leve','eficiente','controle de corrente'] },
+
+      { type:'mc', t:'9) EPI que protege olhos e rosto da luz intensa e radiação UV na soldagem.', a:['Luva de couro','Capacete','Avental de couro','Máscara de solda','Máscara respiratória'], c:3, hint:'Proteção UV/IR.' },
+
+      { type:'mc', t:'10) E6013 é adequado para soldar em:', a:['Verticais','Descendentes','Horizontais','Verticais, descendentes e horizontais','Todas incorretas'], c:3, hint:'Várias posições.' },
+
+      { type:'text', t:'11) Explique como funciona o processo de soldagem.', hint:'Formação do arco elétrico, fusão do eletrodo e do metal base, solidificação do cordão.', keys:['arco elétrico','fusão','metal base','eletrodo','cordão'] },
+      { type:'text', t:'12) Conjunto básico para soldagem com eletrodo revestido.', hint:'Máquina, porta-eletrodo, cabo terra, eletrodos, EPIs.', keys:['porta-eletrodo','cabo terra','máquina de solda','eletrodo','epi'] },
+      { type:'text', t:'13) Qual a função do maçarico?', hint:'Aquecimento, corte oxicombustível, brasagem.', keys:['aquecimento','corte','oxicorte','brasagem','chama'] },
+      { type:'text', t:'14) Principais matérias-primas de uma serralheria.', hint:'Aço carbono/inox, alumínio, chapas, tubos, perfis.', keys:['aço','alumínio','chapa','tubo','perfil'] },
+      { type:'text', t:'15) Classificação dos materiais de serralheria: quantos tipos e quais?', hint:'Ferrosos / não-ferrosos / ligas.', keys:['ferrosos','não ferrosos','ligas','classificação'] },
+      { type:'text', t:'16) O que é o processo de soldagem?', hint:'União de materiais por fusão localizada com ou sem material de adição.', keys:['união','fusão','material de adição','aquecimento'] },
+      { type:'text', t:'17) Como é realizada a soldagem?', hint:'Preparação, fixação, regulagem, execução do passe, inspeção.', keys:['preparação','fixação','regulagem','passe','inspeção'] },
+
+      { type:'gap', t:'18) Complete: Durante a soldagem, o arco elétrico aquece intensamente a ____________, fundindo-o e o material da peça de trabalho.', key:'eletrodo', hint:'É a vareta revestida.' },
+      { type:'gap', t:'19) Complete: O acabamento pode ser realizado com ____________ usando discos adequados.', key:'esmerilhadeira', hint:'Também chamada de lixadeira/retífica angular.' },
+
+      { type:'text', t:'20) Cite ferramentas utilizadas na serralheria.', hint:'Trena, esquadro, esmerilhadeira, furadeira, morsa, alicate…', keys:['trena','esmerilhadeira','furadeira','morsa','alicate'] }
+    ]
+  },
+
+  en: {
+    htmlLang:'en',
+    docTitle:'Renova DF — Metalwork | Handbook + Audio Quiz',
+    headerTitle:'Metalwork Basics — Handbook + Quiz',
+    headerSubtitle:'(Read the handbook to unlock the quiz)',
+    gateTitle:'Handbook (mandatory reading)',
+    gateStatusPending:'Reading pending',
+    gateStatusDone:'Reading confirmed',
+    readConfirmLabel:'I read the handbook and I am ready to start the quiz.',
+    startQuiz:'Start quiz', printApostila:'🖨️ Print/Save PDF',
+    scrollHint:'Scroll to the bottom to enable confirmation.',
+    playApostila:'🔊 Read handbook only', playAll:'🔊 Read everything', stop:'⏹️ Stop', dark:'🌙 Dark',
+    instructions:'Instructions',
+    instText: `
+      <ol style="padding-left:18px; margin-top:6px">
+        <li>Read the handbook and tick “I read the handbook”.</li>
+        <li>Click <strong>Start quiz</strong> to begin.</li>
+        <li>Open questions accept <strong>voice 🎙️</strong>; 1 keyword already validates.</li>
+        <li>Submission is <strong>single</strong> per device.</li>
+      </ol>
+    `,
+    keyBtn:'📘 Answer key',
+    scoreLabel:'Score', timerLabel:'Time',
+    finalizeBtn:'✅ Finish', markSeenBtn:'✔️ Get stamp & send',
+    markSeenDone:'✔️ Stamp recorded',
+    sharePngBtn:'📸 Share/Save PNG',
+    sharePngTip:'Generate the PNG card with name, time, and score.',
+    seenTitle:'Record confirmed',
+    seenBody:(n,d)=>`Your score is <strong>${n}</strong> and the stamp was recorded on <strong>${d}</strong>.`,
+    alerts:{
+      fillNamePeriod:'Fill teacher, name and period before sending.',
+      sendSuccess:'Stamp recorded and result sent!',
+      sendFail:'Could not send now.',
+      answerAll:'Answer all questions before finishing.',
+      keyAfterFinish:'Answer key only after finishing.',
+      speechUnavailable:'Speech recognition is not supported in this browser.'
+    },
+    printTitle:'Answer Key',
+    phAlunoLbl:'Student:', phProfLbl:'Teacher:',
+    phPeriodoLbl:'Period:', phDataLbl:'Date:', phTempoLbl:'Time:', phNotaLbl:'Score:',
+    labelProf:'Teacher name', labelAluno:'Full name', labelPeriodo:'Class period',
+    optSelecione:'Select…', optManha:'Morning', optTarde:'Afternoon', optNoite:'Evening', optIntegral:'Full-time',
+    sayIcon:'🔈', hintIcon:'💡', recIcon:'🎙️', voice:'en-US',
+    afterTip:'After finishing, click “Get stamp & send”.',
+
+    apostilaHTML: `
+      <p><strong>Metalwork</strong> uses metals (carbon/stainless steel, aluminum) to make gates, doors, windows, rails and structures.</p>
+      <h3>🧱 Materials</h3>
+      <ul><li>Rolled sections: <strong>I, U, L, T</strong>.</li><li>Tubes: <strong>round, square, rectangular</strong>.</li><li>Solid bars: <strong>flat, round, square</strong>.</li></ul>
+      <h3>🔧 Tools</h3>
+      <ul><li><strong>Tape measure, square, level</strong>.</li><li><strong>Angle grinder</strong> for cutting/finishing.</li><li><strong>Bench vise</strong> to hold parts.</li><li><strong>Welder</strong> (inverter/transformer) + electrodes (e.g., E6013).</li></ul>
+      <h3>⚡ SMAW</h3>
+      <p><strong>Electric arc</strong> melts the <strong>electrode</strong> tip and the base metal. <strong>E6013</strong> is general-purpose, multi-position.</p>
+      <h3>🦺 Safety</h3>
+      <ul><li><strong>Welding helmet</strong>, <strong>gloves</strong>, <strong>apron</strong>, <strong>boots</strong>.</li></ul>
+    `,
+
+    data: [
+      { type:'text', t:'1) Name three types of rolled steel sections.', hint:'E.g., I, U, L, T.', keys:['i-beam','u-channel','angle','l-section','t-section'] },
+      { type:'text', t:'2) Give examples of solid bars.', hint:'Flat, round, square.', keys:['flat bar','round bar','square bar','solid bar'] },
+      { type:'text', t:'3) Which tube shapes are produced by roll forming?', hint:'Round, square and rectangular.', keys:['round tube','square tube','rectangular tube','roll forming'] },
+      { type:'text', t:'4) List characteristics of E6013 electrodes.', hint:'General purpose; easy arc start/restrike; multiple positions.', keys:['general purpose','easy arc','positions','rutile'] },
+
+      { type:'mc', t:'5) Tool used to take measurements in metalwork.', a:['Electrode','Welder','Tape measure','Pliers','Bench vise'], c:2, hint:'Measuring tool.' },
+      { type:'mc', t:'6) Tool used for arc welding.', a:['Electrode','Welding machine','Tape measure','Pliers','Bench vise'], c:1, hint:'Generates the arc.' },
+      { type:'mc', t:'7) Bench tool that holds parts firmly.', a:['Electrode','Welding machine','Tape measure','Pliers','Bench vise'], c:4, hint:'Fixed to the bench.' },
+
+      { type:'text', t:'8) Difference between inverter and transformer welders.', hint:'Inverter: lighter, efficient, better control; Transformer: heavier, simpler.', keys:['inverter','transformer','light','efficient','current control'] },
+
+      { type:'mc', t:'9) PPE that protects eyes and face from intense light and UV.', a:['Leather gloves','Hard hat','Leather apron','Welding helmet','Respirator'], c:3, hint:'UV/IR protection.' },
+
+      { type:'mc', t:'10) E6013 can weld in:', a:['Vertical','Downhand','Horizontal','Vertical, downhand and horizontal','All incorrect'], c:3, hint:'Multiple positions.' },
+
+      { type:'text', t:'11) Explain how welding works.', hint:'Arc formation, melting of electrode and base metal, bead solidification.', keys:['electric arc','fusion','base metal','electrode','bead'] },
+      { type:'text', t:'12) Basic SMAW set.', hint:'Welder, holder, ground clamp, electrodes, PPE.', keys:['holder','ground','welder','electrode','ppe'] },
+      { type:'text', t:'13) Purpose of the torch.', hint:'Heating, oxy-fuel cutting, brazing.', keys:['heating','cutting','oxyfuel','brazing','flame'] },
+      { type:'text', t:'14) Main raw materials.', hint:'Steel, aluminum, plates, tubes, sections.', keys:['steel','aluminum','plate','tube','section'] },
+      { type:'text', t:'15) Classification of materials.', hint:'Ferrous / non-ferrous / alloys.', keys:['ferrous','non-ferrous','alloys','classification'] },
+      { type:'text', t:'16) What is welding?', hint:'Joining by localized fusion with/without filler.', keys:['joining','fusion','filler','heat'] },
+      { type:'text', t:'17) How is welding carried out?', hint:'Preparation, clamping, parameters, bead, inspection.', keys:['preparation','clamping','parameters','bead','inspection'] },
+
+      { type:'gap', t:'18) Complete: During welding, the arc intensely heats the ____________.', key:'electrode', hint:'The coated rod.' },
+      { type:'gap', t:'19) Complete: Finishing can be done with an ____________.', key:'angle grinder', hint:'Use proper discs.' },
+
+      { type:'text', t:'20) List tools used in metalwork.', hint:'Tape, square, grinder, drill, vise, pliers…', keys:['tape','grinder','drill','vise','pliers'] }
+    ]
+  },
+
+  es: {
+    htmlLang:'es',
+    docTitle:'Renova DF — Herrería | Apunte + Quiz con Audio',
+    headerTitle:'Nociones de Herrería — Apunte + Quiz',
+    headerSubtitle:'(Lee el apunte para desbloquear el quiz)',
+    gateTitle:'Apunte (lectura obligatoria)',
+    gateStatusPending:'Lectura pendiente',
+    gateStatusDone:'Lectura confirmada',
+    readConfirmLabel:'Leí el apunte y estoy listo(a) para empezar el quiz.',
+    startQuiz:'Empezar el quiz', printApostila:'🖨️ Imprimir/Guardar PDF',
+    scrollHint:'Desplázate hasta el final para habilitar la confirmación.',
+    playApostila:'🔊 Leer solo el apunte', playAll:'🔊 Leer todo', stop:'⏹️ Detener', dark:'🌙 Oscuro',
+    instructions:'Instrucciones',
+    instText: `
+      <ol style="padding-left:18px; margin-top:6px">
+        <li>Lee el apunte y marca “Leí el apunte”.</li>
+        <li>Pulsa <strong>Empezar el quiz</strong> para iniciar.</li>
+        <li>Preguntas abiertas aceptan <strong>voz 🎙️</strong>; 1 palabra clave ya valida.</li>
+        <li>Envío <strong>único</strong> por dispositivo.</li>
+      </ol>
+    `,
+    keyBtn:'📘 Gabarito',
+    scoreLabel:'Puntuación', timerLabel:'Tiempo',
+    finalizeBtn:'✅ Finalizar', markSeenBtn:'✔️ Recibir visto & enviar',
+    markSeenDone:'✔️ Visto registrado',
+    sharePngBtn:'📸 Compartir/Guardar PNG',
+    sharePngTip:'Genera la tarjeta PNG con nombre, tiempo y puntaje.',
+    seenTitle:'Registro confirmado',
+    seenBody:(n,d)=>`Tu puntuación es <strong>${n}</strong> y el visto fue registrado el <strong>${d}</strong>.`,
+    alerts:{
+      fillNamePeriod:'Completa profesor, nombre y turno antes de enviar.',
+      sendSuccess:'Visto registrado y resultado enviado.',
+      sendFail:'No fue posible enviar ahora.',
+      answerAll:'Responde todas las preguntas antes de finalizar.',
+      keyAfterFinish:'El gabarito solo después de finalizar.',
+      speechUnavailable:'Este navegador no soporta reconocimiento de voz.'
+    },
+    printTitle:'Gabarito',
+    phAlunoLbl:'Estudiante:', phProfLbl:'Profesor(a):',
+    phPeriodoLbl:'Turno:', phDataLbl:'Fecha:', phTempoLbl:'Tiempo:', phNotaLbl:'Puntuación:',
+    labelProf:'Nombre del profesor', labelAluno:'Nombre completo', labelPeriodo:'Turno',
+    optSelecione:'Seleccionar…', optManha:'Mañana', optTarde:'Tarde', optNoite:'Noche', optIntegral:'Jornada completa',
+    sayIcon:'🔈', hintIcon:'💡', recIcon:'🎙️', voice:'es-ES',
+    afterTip:'Al finalizar, pulsa “Recibir visto & enviar”.',
+
+    apostilaHTML: `
+      <p><strong>Herrería</strong>: trabajo con metales (acero al carbono, inoxidable y aluminio) para fabricar portones, puertas, ventanas, pasamanos y estructuras.</p>
+      <h3>🧱 Materiales</h3>
+      <ul><li>Perfiles laminados: <strong>I, U, L, T</strong>.</li><li>Tubos: <strong>redondos, cuadrados y rectangulares</strong>.</li><li>Barras macizas: <strong>plana, redonda, cuadrada</strong>.</li></ul>
+      <h3>🔧 Herramientas</h3>
+      <ul><li><strong>Cinta métrica, escuadra, nivel</strong>.</li><li><strong>Amoladora</strong> para corte/acabado.</li><li><strong>Morsa</strong> para sujeción.</li><li><strong>Soldadora</strong> + electrodos (p. ej., E6013).</li></ul>
+      <h3>⚡ Soldadura</h3>
+      <p>El <strong>arco eléctrico</strong> funde la punta del <strong>electrodo</strong> y el metal base. <strong>E6013</strong> es de uso general y multiposición.</p>
+      <h3>🦺 Seguridad</h3>
+      <ul><li><strong>Máscara de soldar</strong>, <strong>guantes</strong>, <strong>delantal</strong>, <strong>botas</strong>.</li></ul>
+    `,
+
+    data: [
+      { type:'text', t:'1) Nombra tres tipos de perfiles laminados.', hint:'Viga I, canal U, ángulo L, perfil T.', keys:['viga i','canal u','ángulo','perfil l','perfil t'] },
+      { type:'text', t:'2) Da ejemplos de barras macizas.', hint:'Plana, redonda, cuadrada.', keys:['barra plana','barra redonda','barra cuadrada','maciza'] },
+      { type:'text', t:'3) ¿Qué formas de tubo se producen por perfilado?', hint:'Redondos, cuadrados y rectangulares.', keys:['tubo redondo','tubo cuadrado','tubo rectangular','perfilado'] },
+      { type:'text', t:'4) Características de los electrodos E6013.', hint:'Uso general; fácil encendido; varias posiciones.', keys:['uso general','encendido fácil','posiciones','rutilo'] },
+
+      { type:'mc', t:'5) Herramienta para medir en herrería.', a:['Electrodo','Soldadora','Cinta métrica','Alicates','Morsa'], c:2, hint:'Medición.' },
+      { type:'mc', t:'6) Herramienta para soldadura por arco.', a:['Electrodo','Soldadora','Cinta métrica','Alicates','Morsa'], c:1, hint:'Genera el arco.' },
+      { type:'mc', t:'7) Herramienta de banco para sujeción firme.', a:['Electrodo','Soldadora','Cinta métrica','Alicates','Morsa'], c:4, hint:'Fijada al banco.' },
+
+      { type:'text', t:'8) Diferencia entre soldadora inversora y transformador.', hint:'Inversora: ligera y eficiente; Transformador: pesada y simple.', keys:['inversora','transformador','ligera','eficiente','control de corriente'] },
+
+      { type:'mc', t:'9) EPP que protege ojos y rostro de la luz intensa y UV.', a:['Guantes de cuero','Casco','Delantal de cuero','Máscara de soldar','Respirador'], c:3, hint:'Protección UV/IR.' },
+
+      { type:'mc', t:'10) E6013 permite soldar en:', a:['Verticales','Descendentes','Horizontales','Verticales, descendentes y horizontales','Todas incorrectas'], c:3, hint:'Multiposición.' },
+
+      { type:'text', t:'11) Explica cómo funciona la soldadura.', hint:'Arco eléctrico, fusión del electrodo y del metal base, cordón.', keys:['arco eléctrico','fusión','metal base','electrodo','cordón'] },
+      { type:'text', t:'12) Conjunto básico para SMAW.', hint:'Soldadora, porta-electrodo, pinza de masa, electrodos, EPP.', keys:['porta-electrodo','masa','soldadora','electrodo','epp'] },
+      { type:'text', t:'13) Función del soplete.', hint:'Calentamiento, oxicorte, brasado.', keys:['calentamiento','corte','oxicorte','brasado','llama'] },
+      { type:'text', t:'14) Materias primas en una herrería.', hint:'Acero, aluminio, chapas, tubos, perfiles.', keys:['acero','aluminio','chapa','tubo','perfil'] },
+      { type:'text', t:'15) Clasificación de materiales.', hint:'Ferrosos / no ferrosos / aleaciones.', keys:['ferrosos','no ferrosos','aleaciones','clasificación'] },
+      { type:'text', t:'16) ¿Qué es la soldadura?', hint:'Unión por fusión localizada con o sin material de aporte.', keys:['unión','fusión','aporte','calor'] },
+      { type:'text', t:'17) ¿Cómo se realiza la soldadura?', hint:'Preparación, sujeción, regulación, cordón, inspección.', keys:['preparación','sujeción','regulación','cordón','inspección'] },
+
+      { type:'gap', t:'18) Completa: Durante la soldadura, el arco calienta intensamente el ____________.', key:'electrodo', hint:'La varilla revestida.' },
+      { type:'gap', t:'19) Completa: El acabado puede realizarse con ____________.', key:'amoladora', hint:'Esmeril angular.' },
+
+      { type:'text', t:'20) Nombra herramientas usadas en herrería.', hint:'Cinta, escuadra, amoladora, taladro, morsa, alicates…', keys:['cinta','amoladora','taladro','morsa','alicates'] }
+    ]
+  }
+};
+</script>
+
+<script>
+/* =========================
+   ESTADO / ELEMENTOS / TIMER
+   ========================= */
+let currentLang='pt';
+const QUIZ_KEY_LOCK='renovadf_serralheria_envio_unico_v3';
+
+const sec=document.getElementById('sections');
+const scoreCard=document.getElementById('scoreCard');
+const identCard=document.getElementById('identCard');
+const instCard=document.getElementById('instCard');
+const actionsCard=document.getElementById('actionsCard');
+let userAnswers=[];
+let isFinalized=false;
+
+/* Gate */
+const gateCard=document.getElementById('gateCard');
+const gateBox=document.getElementById('gateBox');
+const gateTitle=document.getElementById('gateTitle');
+const gateStatus=document.getElementById('gateStatus');
+const readConfirm=document.getElementById('readConfirm');
+const readLabel=document.getElementById('readConfirmLabel');
+const startQuiz=document.getElementById('startQuiz');
+const printAp=document.getElementById('printApostila');
+const scrollHint=document.getElementById('scrollHint');
+
+/* Header controls */
+const langSel=document.getElementById('lang');
+const playApostila=document.getElementById('playApostila');
+const playAll=document.getElementById('playAll');
+const stopBtn=document.getElementById('stopVoice');
+const darkBtn=document.getElementById('toggleDark');
+
+/* Score */
+const scoreTitle=document.getElementById('scoreTitle');
+const scoreText=document.getElementById('scoreText');
+const scoreTotal=document.getElementById('scoreTotal');
+const timerLabel=document.getElementById('timerLabel');
+const timerEl=document.getElementById('timer');
+
+/* Print header */
+const printTitle=document.getElementById('printTitle');
+const phAlunoLbl=document.getElementById('phAlunoLbl');
+const phProfLbl=document.getElementById('phProfLbl');
+const phPeriodoLbl=document.getElementById('phPeriodoLbl');
+const phDataLbl=document.getElementById('phDataLbl');
+const phTempoLbl=document.getElementById('phTempoLbl');
+const phNotaLbl=document.getElementById('phNotaLbl');
+const phAluno=document.getElementById('phAluno');
+const phProf=document.getElementById('phProf');
+const phPeriodo=document.getElementById('phPeriodo');
+const phData=document.getElementById('phData');
+const phTempo=document.getElementById('phTempo');
+const phNota=document.getElementById('phNota');
+
+/* Ações */
+const finalizeBtn=document.getElementById('finalizeQuiz');
+const keyBtn=document.getElementById('showKey');
+const markSeenBtn=document.getElementById('markSeen');
+const shareBtn=document.getElementById('sharePng');
+const afterTip=document.getElementById('afterTip');
+
+/* Seen banner */
+const seenBanner=document.getElementById('seenBanner');
+const seenTitle=document.getElementById('seenTitle');
+const seenBody=document.getElementById('seenBody');
+
+/* Timer */
+let timerInt=null; let elapsedSec=0;
+function mmss(s){const m=Math.floor(s/60),r=s%60;return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;}
+function startTimer(){clearInterval(timerInt);elapsedSec=0;timerEl.textContent='00:00';timerInt=setInterval(()=>{elapsedSec++;timerEl.textContent=mmss(elapsedSec)},1000)}
+function pauseTimer(){if(timerInt){clearInterval(timerInt);timerInt=null}}
+function resetTimerUI(){clearInterval(timerInt);timerInt=null;elapsedSec=0;timerEl.textContent='00:00'}
+</script>
+
+<script>
+/* =========================
+   CONSTRUÇÃO / LAYOUT DO QUIZ
+   ========================= */
+function setLang(lang){
+  currentLang=lang;
+  const L=I18N[lang];
+
+  document.documentElement.lang=L.htmlLang;
+  document.title=L.docTitle;
+  document.getElementById('mainTitle').childNodes[0].nodeValue=L.headerTitle+' ';
+  document.getElementById('subtitle').textContent=L.headerSubtitle;
+  gateTitle.textContent=L.gateTitle; gateStatus.textContent=L.gateStatusPending;
+  readLabel.textContent=L.readConfirmLabel; startQuiz.textContent=L.startQuiz; printAp.textContent=L.printApostila; scrollHint.textContent=L.scrollHint;
+  playApostila.textContent=L.playApostila; playAll.textContent=L.playAll; document.getElementById('stopVoice').textContent=L.stop; document.getElementById('toggleDark').textContent=L.dark;
+
+  document.getElementById('instTitle').textContent=L.instructions; document.getElementById('instText').innerHTML=L.instText;
+  keyBtn.textContent=L.keyBtn; finalizeBtn.textContent=L.finalizeBtn; markSeenBtn.textContent=L.markSeenBtn; shareBtn.textContent=L.sharePngBtn; afterTip.textContent=L.afterTip;
+  scoreTitle.textContent=L.scoreLabel; timerLabel.textContent=L.timerLabel;
+
+  /* Ident/print i18n */
+  printTitle.textContent=L.printTitle;
+  phAlunoLbl.textContent=L.phAlunoLbl; phProfLbl.textContent=L.phProfLbl;
+  phPeriodoLbl.textContent=L.phPeriodoLbl; phDataLbl.textContent=L.phDataLbl; phTempoLbl.textContent=L.phTempoLbl; phNotaLbl.textContent=L.phNotaLbl;
+  document.getElementById('labelProf').textContent=L.labelProf;
+  document.getElementById('labelAluno').textContent=L.labelAluno;
+  document.getElementById('labelPeriodo').textContent=L.labelPeriodo;
+  document.getElementById('optSelecione').textContent=L.optSelecione;
+  document.getElementById('optManha').textContent=L.optManha;
+  document.getElementById('optTarde').textContent=L.optTarde;
+  document.getElementById('optNoite').textContent=L.optNoite;
+  document.getElementById('optIntegral').textContent=L.optIntegral;
+
+  gateBox.innerHTML=L.apostilaHTML;
+
+  // Monta as questões
+  sec.innerHTML='';
+  const Q=L.data||[];
+  Q.forEach((q,idx)=>{
+    const art=document.createElement('article'); art.className='card';
+    if(q.type==='mc'){
+      const opts=q.a.map((x,i)=>`<label class="option"><input type='radio' name='q${idx}' value='${i}'> ${x}</label>`).join('');
+      art.innerHTML=`<p class="question">${q.t}</p>
+        <button class="speak" data-say="${q.t} ${q.a.join(', ')}">${L.sayIcon}</button>
+        <button class="hint-btn" data-hint="${q.hint||''}">${L.hintIcon}</button>
+        <div class="options" data-type="mc" data-correct="${q.c}">${opts}</div>
+        <div class="hint-text" id="hint${idx}">${q.hint||''}</div>`;
+    } else if(q.type==='gap'){
+      art.innerHTML=`<p class="question">${q.t}</p>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input class="input" type="text" name="q${idx}" placeholder="Digite aqui..." />
+          <button class="rec-btn" data-target="q${idx}" title="Ditado por voz">${L.recIcon}</button>
+        </div>
+        <div class="options" data-type="gap" data-key="${(q.key||'').toLowerCase()}"></div>
+        <div class="hint-text" id="hint${idx}">${q.hint||''}</div>
+        <button class="hint-btn" data-hint="${q.hint||''}">${L.hintIcon}</button>`;
+    } else { // text
+      art.innerHTML=`<p class="question">${q.t}</p>
+        <div style="display:flex;gap:8px;align-items:center">
+          <textarea class="input" name="q${idx}" placeholder="Responda aqui..." rows="4"></textarea>
+          <button class="rec-btn" data-target="q${idx}" title="Ditado por voz">${L.recIcon}</button>
+        </div>
+        <div class="options" data-type="text" data-keys='${JSON.stringify(q.keys||[])}'></div>
+        <div class="hint-text" id="hint${idx}">${q.hint||''}</div>
+        <button class="hint-btn" data-hint="${q.hint||''}">${L.hintIcon}</button>`;
+    }
+    sec.appendChild(art);
+  });
+
+  userAnswers=Array(Q.length).fill(null);
+  scoreText.textContent='—'; scoreTotal.textContent=Q.length;
+  isFinalized=false; finalizeBtn.disabled=false; markSeenBtn.disabled=true; shareBtn.disabled=true; seenBanner.style.display='none';
+
+  bindHandlers();
+  applyGateSavedState();
+  applyLockIfAny();
+}
+</script>
+
+<script>
+/* =========================
+   ÁUDIO (Web Speech API)
+   ========================= */
+let activeRecognizer=null;
+function startDictationFor(name){
+  const L=I18N[currentLang];
+  const field=document.querySelector(`[name="${name}"]`);
+  if(!window.webkitSpeechRecognition){ alert(L.alerts.speechUnavailable); return; }
+  try{
+    if(activeRecognizer){ activeRecognizer.stop(); activeRecognizer=null; }
+    const rec=new webkitSpeechRecognition();
+    rec.lang=L.voice;
+    rec.interimResults=true; rec.continuous=false;
+    const btn=document.querySelector(`.rec-btn[data-target="${name}"]`);
+    if(btn) btn.classList.add('rec-on');
+
+    let final='';
+    rec.onresult=(e)=>{
+      let txt='';
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const t=e.results[i][0].transcript;
+        if(e.results[i].isFinal){ final+=t; } else { txt+=t; }
+      }
+      const full=(final+' '+txt).trim();
+      field.value=full;
+      field.dispatchEvent(new Event('input'));
+    };
+    rec.onend=()=>{ if(btn) btn.classList.remove('rec-on'); activeRecognizer=null; };
+    rec.onerror=()=>{ if(btn) btn.classList.remove('rec-on'); activeRecognizer=null; };
+    rec.start(); activeRecognizer=rec;
+  }catch(e){ alert(L.alerts.speechUnavailable); }
+}
+</script>
+
+<script>
+/* =========================
+   BINDINGS / SPEAK / LOCK
+   ========================= */
+function normalize(s){ return (s||'').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+
+function bindHandlers(){
+  // fala & dicas
+  document.querySelectorAll('.speak').forEach(btn=>btn.onclick=()=>speak(btn.dataset.say));
+  document.querySelectorAll('.hint-btn').forEach(btn=>btn.onclick=()=>{
+    const card=btn.closest('article');
+    const idx=[...sec.children].indexOf(card);
+    const t=document.getElementById('hint'+idx); if(!t) return;
+    t.classList.toggle('show'); if(t.classList.contains('show')) speak(t.textContent);
+  });
+
+  // gravação por campo
+  document.querySelectorAll('.rec-btn').forEach(btn=>{
+    btn.onclick=()=>startDictationFor(btn.dataset.target);
+  });
+
+  // registrar respostas
+  const L=I18N[currentLang];
+  const Q=L.data||[];
+  document.querySelectorAll('.options').forEach((group,idx)=>{
+    const type=group.dataset.type;
+    if(type==='mc'){
+      group.querySelectorAll('input[type=radio]').forEach(input=>{
+        input.onchange=()=>{ if(isFinalized) return; userAnswers[idx]=parseInt(input.value,10) }
+      });
+    } else { // text/gap
+      const input = sec.querySelector(`[name="q${idx}"]`);
+      if(input){ input.addEventListener('input',()=>{ if(isFinalized) return; userAnswers[idx]=input.value.trim() }) }
+    }
+  });
+}
+
+function speak(text){
+  if(!('speechSynthesis' in window)) return; speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text); u.lang=I18N[currentLang].voice; speechSynthesis.speak(u);
+}
+function speakLong(text){
+  if(!('speechSynthesis' in window)) return; speechSynthesis.cancel();
+  const lang=I18N[currentLang].voice; const chunks=(text||'').match(/.{1,250}(\s|$)/g)||[text];
+  chunks.forEach(chunk=>{ const u=new SpeechSynthesisUtterance(chunk); u.lang=lang; speechSynthesis.speak(u); });
+}
+
+function applyLockIfAny(){
+  if(localStorage.getItem(QUIZ_KEY_LOCK)){
+    startQuiz.disabled=true; readConfirm.disabled=true;
+    gateStatus.textContent=(currentLang==='pt'?'Este quiz já foi finalizado neste dispositivo.':currentLang==='es'?'Este quiz ya fue finalizado en este dispositivo.':'This quiz has already been submitted on this device.');
+    gateStatus.style.background='#fee2e2'; gateStatus.style.color='#7f1d1d'; gateStatus.style.borderColor='#fecaca';
+    openQuizView();
+    finalizeBtn.disabled=true; markSeenBtn.disabled=true; shareBtn.disabled=true;
+    sec.querySelectorAll('input,textarea,button,select').forEach(el=>{ if(!el.closest('#actionsCard')) el.disabled=true; });
+  }
+}
+
+/* Gate */
+const STORAGE_KEY='renovadf_serralheria_read_v1';
+function applyGateSavedState(){
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
+  const langSaved=saved[currentLang]===true;
+  if(langSaved){ gateStatus.textContent=I18N[currentLang].gateStatusDone; readConfirm.checked=true; readConfirm.disabled=false; startQuiz.disabled=false; playAll.disabled=false; openQuizView(); }
+  else{ gateStatus.textContent=I18N[currentLang].gateStatusPending; readConfirm.checked=false; readConfirm.disabled=true; startQuiz.disabled=true; playAll.disabled=true; closeQuizView(); }
+}
+function saveGate(){ const s=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); s[currentLang]=true; localStorage.setItem(STORAGE_KEY,JSON.stringify(s)); }
+function openQuizView(){ scoreCard.style.display=''; identCard.style.display=''; instCard.style.display=''; sec.style.display=''; actionsCard.style.display=''; }
+function closeQuizView(){ scoreCard.style.display='none'; identCard.style.display='none'; instCard.style.display='none'; sec.style.display='none'; actionsCard.style.display='none'; }
+
+/* rolagem gate */
+gateBox.addEventListener('scroll',()=>{ const atBottom=gateBox.scrollTop+gateBox.clientHeight>=gateBox.scrollHeight-8; if(atBottom){ readConfirm.disabled=false; scrollHint.style.opacity=.6; }});
+readConfirm.addEventListener('change',()=>{ startQuiz.disabled=!readConfirm.checked; playAll.disabled=!readConfirm.checked; });
+startQuiz.addEventListener('click',()=>{ if(!readConfirm.checked) return; if(localStorage.getItem(QUIZ_KEY_LOCK)) return; saveGate(); gateStatus.textContent=I18N[currentLang].gateStatusDone; openQuizView(); isFinalized=false; finalizeBtn.disabled=false; markSeenBtn.disabled=true; shareBtn.disabled=true; seenBanner.style.display='none'; scoreText.textContent='—'; startTimer(); if(sec.scrollIntoView) sec.scrollIntoView({behavior:'smooth',block:'start'}); });
+
+/* fala / controles do topo */
+const scrollBtn=document.getElementById('scrollTop');
+window.addEventListener('scroll',()=>{ scrollBtn.style.display = window.scrollY>200 ? 'flex' : 'none'; });
+scrollBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+langSel.addEventListener('change',e=>setLang(e.target.value));
+playApostila.onclick=()=>{ const L=I18N[currentLang]; const apText=(gateBox?.innerText||'').replace(/\s+\n/g,'\n').trim(); const parts=[L.headerTitle, L.gateTitle, apText]; speakLong(parts.join('. ')); };
+playAll.onclick=()=>{ if(playAll.disabled) return; const L=I18N[currentLang]; const apText=(gateBox?.innerText||'').replace(/\s+\n/g,'\n').trim(); const parts=[L.headerTitle, L.gateTitle, apText]; speakLong(parts.join('. ')); };
+stopBtn.onclick=()=>speechSynthesis.cancel();
+let fontScale=1; function applyFont(){ document.documentElement.style.setProperty('--fontScale',fontScale); }
+document.getElementById('fontPlus').onclick=()=>{ fontScale+=0.1; applyFont(); };
+document.getElementById('fontMinus').onclick=()=>{ fontScale=Math.max(0.8,fontScale-0.1); applyFont(); };
+
+/* Print */
+printAp.addEventListener('click',e=>{ e.preventDefault?.(); window.print(); });
+
+if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged=()=>{} }
+</script>
+
+<script>
+/* =========================
+   FINALIZAÇÃO / CORREÇÃO
+   ========================= */
+function allAnswered(){
+  const L=I18N[currentLang]; const Q=L.data||[];
+  return Q.every((q,i)=>{
+    if(q.type==='mc') return Number.isInteger(userAnswers[i]);
+    const v=(userAnswers[i]||'').toString().trim();
+    return v.length>0;
+  });
+}
+
+function textHasAnyKeyword(text, keys){
+  const n=normalize(text);
+  return (keys||[]).some(k=> n.includes(normalize(k)));
+}
+
+function autoScore(){
+  const L=I18N[currentLang]; const Q=L.data||[];
+  let got=0, max=0;
+  Q.forEach((q,i)=>{
+    if(q.type==='mc'){ max++; if(userAnswers[i]===q.c) got++; }
+    if(q.type==='gap'){ max++; const val=normalize(userAnswers[i]||''); if(val===normalize(q.key)) got++; }
+    if(q.type==='text'){ max++; if(textHasAnyKeyword(userAnswers[i]||'', q.keys||[])) got++; }
+  });
+  return {got,max};
+}
+
+function revealKey(){
+  document.querySelectorAll('.options').forEach((group,idx)=>{
+    const type=group.dataset.type;
+    if(type==='mc'){
+      const correct=parseInt(group.dataset.correct,10);
+      const labels=[...group.querySelectorAll('.option')];
+      const inputs=[...group.querySelectorAll('input')];
+      inputs.forEach(i=>i.disabled=true);
+      labels.forEach(l=>l.classList.remove('correct','incorrect'));
+      const chosenVal=userAnswers[idx];
+      labels[correct]?.classList.add('correct');
+      if(chosenVal!==correct){ labels[chosenVal]?.classList.add('incorrect'); }
+    } else {
+      const input=sec.querySelector(`[name="q${idx}"]`); if(input) input.disabled=true;
+    }
+  });
+}
+
+function fillPrintHeader(){
+  const L=I18N[currentLang];
+  const aluno=document.getElementById('aluno')?.value?.trim()||'—';
+  const prof=document.getElementById('prof')?.value?.trim()||'—';
+  const periodoSel=document.getElementById('periodo');
+  const periodo=(periodoSel&&periodoSel.value)?periodoSel.value:'—';
+  const nowStr=new Date().toLocaleString(document.documentElement.lang||L.htmlLang||'pt-BR');
+  phAluno.textContent=aluno; phProf.textContent=prof; phPeriodo.textContent=periodo;
+  phData.textContent=nowStr; phTempo.textContent=timerEl.textContent||'00:00';
+  phNota.textContent=`${scoreText.textContent}/${scoreTotal.textContent}`;
+}
+
+function finalizeQuiz(){
+  if(isFinalized) return;
+  if(localStorage.getItem(QUIZ_KEY_LOCK)){ alert('Este quiz já foi finalizado neste dispositivo.'); return; }
+  if(!allAnswered()){ alert(I18N[currentLang].alerts.answerAll); return; }
+
+  const {got,max}=autoScore();
+  scoreText.textContent=got;
+  pauseTimer(); revealKey(); fillPrintHeader();
+
+  isFinalized=true; finalizeBtn.disabled=true; markSeenBtn.disabled=false; shareBtn.disabled=true;
+
+  // BLOQUEIO definitivo
+  localStorage.setItem(QUIZ_KEY_LOCK,'1');
+
+  if(actionsCard&&actionsCard.scrollIntoView){ actionsCard.scrollIntoView({behavior:'smooth',block:'start'}); }
+  setTimeout(()=>{ try{ markSeenBtn.focus(); }catch(_){} },450);
+}
+
+function showAnswerKey(){ if(!isFinalized){ alert(I18N[currentLang].alerts.keyAfterFinish); return; } }
+</script>
+
+<script>
+/* =========================
+   PNG: GERAR CARTAZ + COMPARTILHAR
+   ========================= */
+function buildResultData(){
+  const L=I18N[currentLang];
+  const quiz=L.headerTitle;
+  const aluno=(document.getElementById('aluno')?.value||'—').trim();
+  const prof=(document.getElementById('prof')?.value||'').trim();
+  const periodoSel=document.getElementById('periodo');
+  const periodo=(periodoSel&&periodoSel.value)?periodoSel.value:'—';
+  const nota=`${document.getElementById('scoreText').textContent}/${document.getElementById('scoreTotal').textContent}`;
+  const tempo=document.getElementById('timer').textContent||'00:00';
+  const data=new Date().toLocaleString(document.documentElement.lang||L.htmlLang||'pt-BR');
+  return {quiz, aluno, prof, periodo, nota, tempo, data, L};
+}
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+  const words=text.split(' ');
+  let line='', lines=[];
+  for(let n=0;n<words.length;n++){
+    const testLine=line+words[n]+' ';
+    const metrics=ctx.measureText(testLine);
+    if(metrics.width>maxWidth && n>0){ lines.push(line); line=words[n]+' '; }
+    else{ line=testLine; }
+  }
+  lines.push(line);
+  lines.forEach((l,i)=>ctx.fillText(l.trim(), x, y + i*lineHeight));
+  return y + (lines.length-1)*lineHeight;
+}
+
+async function renderResultPNG(){
+  const {quiz, aluno, prof, periodo, nota, tempo, data, L}=buildResultData();
+  const W=1080, H=1350; // retrato (boa para WhatsApp)
+  const canvas=document.createElement('canvas'); canvas.width=W; canvas.height=H;
+  const ctx=canvas.getContext('2d');
+
+  // fundo gradiente
+  const grad=ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,'#0b5394'); grad.addColorStop(1,'#22b14c');
+  ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
+
+  // cartão central
+  const pad=64; const cardR=42;
+  // sombra
+  ctx.fillStyle='rgba(0,0,0,0.15)';
+  ctx.beginPath(); ctx.roundRect(pad+6,pad+6,W-2*pad,H-2*pad,cardR); ctx.fill();
+
+  // card
+  ctx.fillStyle='#ffffff';
+  ctx.beginPath(); ctx.roundRect(pad,pad,W-2*pad,H-2*pad,cardR); ctx.fill();
+
+  // logo (via Image CORS permissivo)
+  try{
+    const logo=new Image();
+    logo.crossOrigin='anonymous';
+    logo.src='https://opiniaobrasilia.com.br/wp-content/uploads/2020/12/RenovaDF.jpeg';
+    await new Promise((res,rej)=>{ logo.onload=res; logo.onerror=rej; });
+    const lw=220, lh=110;
+    ctx.drawImage(logo, W/2 - lw/2, pad+24, lw, lh);
+  }catch(e){ /* ignora se não carregar */ }
+
+  // Título
+  ctx.fillStyle='#111827';
+  ctx.font='800 44px Inter, Arial, sans-serif';
+  const title = (L.headerTitle||'Renova DF');
+  const tw=ctx.measureText(title).width;
+  ctx.fillText(title, W/2 - tw/2, 250);
+
+  // separador
+  ctx.fillStyle='#e5e7eb';
+  ctx.fillRect(pad+24, 270, W-2*(pad+24), 2);
+
+  // conteúdo
+  ctx.fillStyle='#111827';
+  ctx.font='700 40px Inter, Arial, sans-serif';
+  ctx.fillText((L.phAlunoLbl||'Aluno(a):').replace(':','')+':', pad+48, 340);
+  ctx.font='600 40px Inter, Arial, sans-serif';
+  wrapText(ctx, aluno||'—', pad+330, 340, W- pad*2 - 330 - 48, 46);
+
+  ctx.font='700 36px Inter, Arial, sans-serif';
+  ctx.fillText((L.phProfLbl||'Professor(a):').replace(':','')+':', pad+48, 410);
+  ctx.font='600 36px Inter, Arial, sans-serif';
+  wrapText(ctx, (prof||'—'), pad+330, 410, W- pad*2 - 330 - 48, 42);
+
+  ctx.font='700 36px Inter, Arial, sans-serif';
+  ctx.fillText((L.phPeriodoLbl||'Período:').replace(':','')+':', pad+48, 470);
+  ctx.font='600 36px Inter, Arial, sans-serif';
+  ctx.fillText(periodo||'—', pad+330, 470);
+
+  ctx.font='700 36px Inter, Arial, sans-serif';
+  ctx.fillText((L.phDataLbl||'Data:').replace(':','')+':', pad+48, 530);
+  ctx.font='600 36px Inter, Arial, sans-serif';
+  wrapText(ctx, data, pad+330, 530, W- pad*2 - 330 - 48, 42);
+
+  // bloco resultado
+  const boxY=620, boxH=280, boxX=pad+36, boxW=W-2*(pad+36);
+  ctx.fillStyle='#f0f9ff';
+  ctx.beginPath(); ctx.roundRect(boxX, boxY, boxW, boxH, 28); ctx.fill();
+  ctx.strokeStyle='#c7e3ff'; ctx.lineWidth=2; ctx.stroke();
+
+  ctx.fillStyle='#0b5394';
+  ctx.font='800 90px Inter, Arial, sans-serif';
+  ctx.fillText((L.scoreLabel||'Pontuação'), boxX+30, boxY+100);
+  ctx.fillStyle='#111827';
+  ctx.font='800 120px Inter, Arial, sans-serif';
+  const notaTxt=nota;
+  const ntw=ctx.measureText(notaTxt).width;
+  ctx.fillText(notaTxt, boxX+boxW-30-ntw, boxY+170);
+
+  ctx.fillStyle='#0b5394';
+  ctx.font='700 42px Inter, Arial, sans-serif';
+  ctx.fillText((L.timerLabel||'Tempo')+':', boxX+30, boxY+220);
+  ctx.fillStyle='#111827';
+  ctx.font='800 64px Inter, Arial, sans-serif';
+  ctx.fillText(tempo, boxX+30, boxY+290);
+
+  // rodapé
+  ctx.fillStyle='#6b7280';
+  ctx.font='500 30px Inter, Arial, sans-serif';
+  const footer = 'Renova DF • '+(quiz||'Quiz');
+  const fw=ctx.measureText(footer).width;
+  ctx.fillText(footer, W/2 - fw/2, H - pad - 20);
+
+  return canvas;
+}
+
+async function sharePNG(){
+  try{
+    const canvas=await renderResultPNG();
+    const dataUrl=canvas.toDataURL('image/png');
+    const res=await fetch(dataUrl);
+    const blob=await res.blob();
+    const file=new File([blob], 'renovadf-resultado.png', {type:'image/png'});
+
+    // Compartilhamento nativo (mobile)
+    if(navigator.canShare && navigator.canShare({ files:[file] })){
+      await navigator.share({
+        files:[file],
+        title:'Renova DF — Resultado',
+        text:'' // imagem fala por si
+      });
+      return;
+    }
+
+    // Fallback: download do PNG
+    const a=document.createElement('a');
+    a.href=dataUrl; a.download='renovadf-resultado.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    alert('PNG gerado! Caso o compartilhamento nativo não apareça, use o arquivo baixado e envie pelo WhatsApp.');
+  }catch(e){
+    console.error(e);
+    alert('Não foi possível gerar o PNG agora.');
+  }
+}
+</script>
+
+<script>
+/* =========================
+   ENVIO PARA PLANILHA + MODAL
+   ========================= */
+function makeConfetti(){ const box=document.getElementById('confettiBox'); if(!box) return; box.innerHTML=''; const pieces=50,shapes=['◆','●','■','▲','★']; for(let i=0;i<pieces;i++){ const e=document.createElement('i'); e.textContent=shapes[Math.floor(Math.random()*shapes.length)]; e.style.left=Math.random()*100+'vw'; e.style.fontSize=(Math.random()*18+10)+'px'; e.style.opacity=.7+Math.random()*.3; e.style.animationDelay=(Math.random()*.8)+'s'; box.appendChild(e); }}
+
+function openModal(){ const el=document.getElementById('modalVisto'); if(el){ el.style.display='flex'; makeConfetti(); } }
+function closeModal(){ const el=document.getElementById('modalVisto'); if(el){ el.style.display='none'; } }
+document.getElementById('btnVistoFechar')?.addEventListener('click',closeModal);
+document.getElementById('btnVistoOk')?.addEventListener('click',closeModal);
+document.getElementById('modalVisto')?.addEventListener('click',e=>{ if(e.target.id==='modalVisto') closeModal(); });
+
+async function enviarParaPlanilha(){
+  const L=I18N[currentLang];
+  const quizName=`${L.headerTitle} (${currentLang.toUpperCase()})`;
+  const aluno=(document.getElementById('aluno')?.value||'').trim();
+  const prof=(document.getElementById('prof')?.value||'').trim();
+  const turno=(document.getElementById('periodo')?.value||'').trim();
+  const nota=`${document.getElementById('scoreText').textContent}/${document.getElementById('scoreTotal').textContent}`;
+  const datahora=new Date().toLocaleString(document.documentElement.lang||L.htmlLang||'pt-BR');
+  const statusEl=document.getElementById('vistoStatus');
+
+  if(!aluno||!turno||!prof){ alert(L.alerts.fillNamePeriod); return; }
+
+  statusEl.textContent='Enviando…'; openModal();
+  try{
+    await fetch(SHEETS_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({quiz:quizName,aluno,professor:prof,nota,datahora,turno,idioma:currentLang})});
+    statusEl.textContent='Registro concluído com sucesso ✅';
+  }catch(e){ statusEl.textContent=L.alerts.sendFail; }
+
+  markSeenBtn.disabled=true; markSeenBtn.textContent=L.markSeenDone;
+  seenTitle.textContent=L.seenTitle; seenBody.innerHTML=L.seenBody(nota,datahora); seenBanner.style.display='';
+  shareBtn.disabled=false; // habilita gerar/compartilhar PNG
+  alert(L.alerts.sendSuccess);
+}
+
+/* Botões finais */
+document.getElementById('showKey').onclick=e=>{ e.preventDefault?.(); showAnswerKey(); };
+document.getElementById('finalizeQuiz').onclick=e=>{ e.preventDefault?.(); finalizeQuiz(); };
+document.getElementById('markSeen').onclick=e=>{ e.preventDefault?.(); enviarParaPlanilha(); };
+document.getElementById('sharePng').onclick=e=>{ e.preventDefault?.(); sharePNG(); };
+
+/* Inicializa */
+setLang('pt');
+</script>
+</body>
+</html>
